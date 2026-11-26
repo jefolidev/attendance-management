@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { AdminDataTransferCards } from '@/features/admin-data-transfer/components/admin-data-transfer-cards'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -21,8 +22,10 @@ export function AdminSettingsPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Configurações" description="A API atual permite editar o horário de trabalho por perfil." />
+      <PageHeader title="Configurações" description="Gerencie horários por perfil e faça backup ou restauração dos dados." />
       <Card className="border-border/70 shadow-none"><CardHeader><CardTitle className="text-lg font-medium">Perfil administrado</CardTitle></CardHeader><CardContent><select aria-label="Perfil administrado" className="flex h-9 w-full max-w-md rounded-lg border border-input bg-background px-3 text-sm" value={impersonatedUser?.id || ''} onChange={(event) => { const user = employeesQuery.data?.employees.find((employee) => employee.id === event.target.value); if (user) setImpersonatedUser(user) }}><option value="">Selecione um perfil</option>{employeesQuery.data?.employees.map((employee) => <option key={employee.id} value={employee.id}>{employee.username}</option>)}</select></CardContent></Card>
+
+      <AdminDataTransferCards />
 
       {!impersonatedUser && <EmptyState title="Selecione um perfil" description="Não há configurações globais expostas pela API. Selecione um usuário para editar seu horário." action={<Button asChild><Link to="/admin/select-profile">Escolher perfil</Link></Button>} />}
       {impersonatedUser && scheduleQuery.isLoading && <LoadingState rows={3} />}
